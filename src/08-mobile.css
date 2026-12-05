@@ -1,0 +1,95 @@
+/* ==========================================================================
+   Mobile — tighter horizontal margins, denser reading rhythm, unclipped gutters
+   ========================================================================== */
+
+/* Tablets & phones: reclaim horizontal space that desktop's 44px margins use
+   for wide-window framing. */
+body.is-mobile {
+  --file-margins-x: 24px;
+  --file-margins-y: 12px;
+  --file-margins: var(--file-margins-y) var(--file-margins-x) 48px;
+  --cairn-rule-bleed: 12px;
+}
+
+/* Phones: keep comfortable margins around both text and ruled lines (matching
+   Reading View and Live Preview), and tighten vertical rhythm so more content
+   fits per screen. */
+body.is-phone {
+  --file-margins-x: 28px;
+  --file-margins-y: 8px;
+  --file-margins: var(--file-margins-y) var(--file-margins-x) 40px;
+  --cairn-rule-bleed: 4px;
+
+  /* Tighter line height on narrow screens (still tracks Style Settings). */
+  --line-height-normal: max(1.45, calc(var(--cairn-line-height) - 0.2));
+  --p-spacing: 0.65rem;
+  --heading-spacing: 1.2rem;
+  --list-spacing: 0.08em;
+  --list-indent: 1.35em;
+  --inline-title-margin-bottom: 0.35em;
+
+  --h1-size: 1.55em;
+  --h2-size: 1.28em;
+  --h3-size: 1.14em;
+
+  --cairn-quote-fold-size: 14px;
+  --callout-padding: 10px 12px 10px 14px;
+}
+
+/* Obsidian's .is-readable-line-width sets margin-left/right: auto on
+   .markdown-preview-sizer, which cancels the negative bleed margin and shrinks
+   Reading View by 2x --cairn-rule-bleed on phones. Restore full width so the
+   visible side margin equals --file-margins-x cleanly. */
+body.is-phone .markdown-preview-view.is-readable-line-width .markdown-preview-sizer {
+  max-width: none;
+  margin-left: calc(var(--cairn-rule-bleed) * -1);
+  margin-right: calc(var(--cairn-rule-bleed) * -1);
+}
+
+/* Denser Reading View vertical rhythm on phones. */
+body.is-phone .markdown-rendered :is(h1, h2, h3, h4, h5, h6) {
+  margin-block-end: 0.45rem;
+}
+
+body.is-phone .markdown-rendered ul > li {
+  margin-inline-start: 2.2ch;
+}
+
+body.is-phone .markdown-rendered blockquote:not(.callout) {
+  margin: 0.65em 0;
+  padding: 9px var(--cairn-quote-fold-size);
+}
+
+body.is-phone .markdown-rendered hr {
+  margin: 1.2em 0;
+}
+
+body.is-phone .metadata-container {
+  padding: 14px 14px 12px;
+  margin-bottom: 16px;
+}
+
+/* Place line numbers in the left page margin so they never eat into body text,
+   while resetting Obsidian's 24px --file-folding-offset margin-inline-end (and
+   -18px phone margin-inline-start) that previously pushed multi-digit numbers
+   off the left edge of the screen. */
+body.is-phone .markdown-source-view.mod-cm6 .cm-gutters {
+  position: absolute;
+  left: auto;
+  right: calc(100% - var(--cairn-rule-bleed) + 4px);
+  margin-inline-start: 0;
+  margin-inline-end: 0;
+  font-size: 11px;
+}
+
+body.is-phone .markdown-source-view.mod-cm6 .cm-lineNumbers .cm-gutterElement {
+  min-width: 0;
+  padding: 0 2px 0 0;
+}
+
+@media (max-width: 760px) {
+  .markdown-source-view.mod-cm6 .cm-gutters {
+    margin-inline-start: 0;
+    margin-inline-end: 0;
+  }
+}

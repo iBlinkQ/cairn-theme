@@ -34,7 +34,10 @@ body {
   --line-height-normal: var(--cairn-line-height);
   --line-height-tight: 1.35;
   --file-line-width: var(--cairn-line-width);
-  --file-margins: 40px 44px 72px;
+  --file-margins-x: 44px;
+  --file-margins-y: 40px;
+  --file-margins: var(--file-margins-y) var(--file-margins-x) 72px;
+  --cairn-rule-bleed: 18px;
 
   /* Headings — em-relative per Obsidian */
   --h1-size: 1.8em;

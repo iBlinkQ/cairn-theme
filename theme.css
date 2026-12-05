@@ -219,7 +219,10 @@ body {
   --line-height-normal: var(--cairn-line-height);
   --line-height-tight: 1.35;
   --file-line-width: var(--cairn-line-width);
-  --file-margins: 40px 44px 72px;
+  --file-margins-x: 44px;
+  --file-margins-y: 40px;
+  --file-margins: var(--file-margins-y) var(--file-margins-x) 72px;
+  --cairn-rule-bleed: 18px;
 
   --h1-size: 1.8em;
   --h2-size: 1.45em;
@@ -1001,8 +1004,7 @@ body {
 
 .markdown-source-view.mod-cm6 .cm-contentContainer,
 .markdown-preview-view .markdown-preview-sizer {
-  --cairn-rule-pitch: calc(1em * var(--cairn-line-height));
-  --cairn-rule-bleed: 18px;
+  --cairn-rule-pitch: calc(1em * var(--line-height-normal));
   --cairn-rule-title-line: calc(var(--h1-size) * var(--h1-line-height));
   --cairn-rule-offset: calc(var(--cairn-rule-title-line) - var(--cairn-rule-pitch));
 
@@ -1025,6 +1027,10 @@ body {
   background-position: 0 var(--cairn-rule-offset);
 }
 
+.markdown-preview-view.is-readable-line-width .markdown-preview-sizer {
+  max-width: calc(var(--file-line-width) + var(--cairn-rule-bleed) * 2);
+}
+
 .markdown-source-view.mod-cm6 .cm-gutters {
   position: absolute;
   left: auto;
@@ -1037,7 +1043,6 @@ body {
   --cairn-title-line-height: var(--inline-title-line-height, var(--h1-line-height, 1.2));
   --cairn-title-pitch: calc(1em * var(--cairn-title-line-height));
   --cairn-title-rule-width: 2px;
-  --cairn-rule-bleed: 18px;
 
   line-height: var(--cairn-title-line-height);
   background-image: linear-gradient(
@@ -1312,7 +1317,10 @@ body {
 }
 
 .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-quote:not(.HyperMD-callout) {
-  padding: 8px var(--cairn-quote-fold-size) 0;
+  padding-top: 8px;
+  padding-bottom: 0;
+  padding-inline-start: 0;
+  padding-inline-end: var(--cairn-quote-fold-size);
   border: 1px solid var(--cairn-quote-edge);
   border-bottom: none;
   border-radius: var(--radius-s) var(--radius-s) 0 0;
@@ -1320,6 +1328,20 @@ body {
   -webkit-mask-image: var(--cairn-quote-dogear);
   mask-image: var(--cairn-quote-dogear);
   filter: var(--cairn-quote-lift);
+}
+
+.markdown-source-view.mod-cm6.is-live-preview
+  .cm-line.HyperMD-quote:not(.HyperMD-callout)
+  > .cm-blockquote-border:first-of-type,
+.markdown-source-view.mod-cm6.is-live-preview
+  .cm-line.HyperMD-quote:not(.HyperMD-callout)
+  > .cm-formatting-quote:first-of-type {
+  padding-inline-start: 6px;
+}
+
+.markdown-source-view.mod-cm6.is-live-preview
+  .cm-line.HyperMD-quote.HyperMD-quote-lazy:not(.HyperMD-callout) {
+  padding-inline-start: var(--cairn-quote-fold-size);
 }
 
 .markdown-source-view.mod-cm6.is-live-preview
@@ -1864,6 +1886,83 @@ body {
   color: var(--cairn-ink-soft);
 }
 
+body.is-mobile {
+  --file-margins-x: 24px;
+  --file-margins-y: 12px;
+  --file-margins: var(--file-margins-y) var(--file-margins-x) 48px;
+  --cairn-rule-bleed: 12px;
+}
+
+body.is-phone {
+  --file-margins-x: 28px;
+  --file-margins-y: 8px;
+  --file-margins: var(--file-margins-y) var(--file-margins-x) 40px;
+  --cairn-rule-bleed: 4px;
+
+  --line-height-normal: max(1.45, calc(var(--cairn-line-height) - 0.2));
+  --p-spacing: 0.65rem;
+  --heading-spacing: 1.2rem;
+  --list-spacing: 0.08em;
+  --list-indent: 1.35em;
+  --inline-title-margin-bottom: 0.35em;
+
+  --h1-size: 1.55em;
+  --h2-size: 1.28em;
+  --h3-size: 1.14em;
+
+  --cairn-quote-fold-size: 14px;
+  --callout-padding: 10px 12px 10px 14px;
+}
+
+body.is-phone .markdown-preview-view.is-readable-line-width .markdown-preview-sizer {
+  max-width: none;
+  margin-left: calc(var(--cairn-rule-bleed) * -1);
+  margin-right: calc(var(--cairn-rule-bleed) * -1);
+}
+
+body.is-phone .markdown-rendered :is(h1, h2, h3, h4, h5, h6) {
+  margin-block-end: 0.45rem;
+}
+
+body.is-phone .markdown-rendered ul > li {
+  margin-inline-start: 2.2ch;
+}
+
+body.is-phone .markdown-rendered blockquote:not(.callout) {
+  margin: 0.65em 0;
+  padding: 9px var(--cairn-quote-fold-size);
+}
+
+body.is-phone .markdown-rendered hr {
+  margin: 1.2em 0;
+}
+
+body.is-phone .metadata-container {
+  padding: 14px 14px 12px;
+  margin-bottom: 16px;
+}
+
+body.is-phone .markdown-source-view.mod-cm6 .cm-gutters {
+  position: absolute;
+  left: auto;
+  right: calc(100% - var(--cairn-rule-bleed) + 4px);
+  margin-inline-start: 0;
+  margin-inline-end: 0;
+  font-size: 11px;
+}
+
+body.is-phone .markdown-source-view.mod-cm6 .cm-lineNumbers .cm-gutterElement {
+  min-width: 0;
+  padding: 0 2px 0 0;
+}
+
+@media (max-width: 760px) {
+  .markdown-source-view.mod-cm6 .cm-gutters {
+    margin-inline-start: 0;
+    margin-inline-end: 0;
+  }
+}
+
 .cairn-stock-dots .markdown-source-view.mod-cm6 .cm-contentContainer,
 .cairn-stock-dots .markdown-preview-view .markdown-preview-sizer,
 .markdown-source-view.mod-cm6.cairn-stock-dots .cm-contentContainer,
@@ -1928,9 +2027,9 @@ body {
   .markdown-source-view.mod-cm6.is-live-preview
   .cm-line.HyperMD-quote:not(.HyperMD-callout):last-child {
   padding-top: 0;
-  padding-right: 0;
+  padding-inline-end: 0;
   padding-bottom: 0;
-  padding-inline-start: 18px;
+  padding-inline-start: 0;
   border: none;
   border-radius: 0;
   background-color: transparent;

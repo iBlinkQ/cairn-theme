@@ -132,8 +132,7 @@ body {
    rhythm for good. Ruled paper doesn't know what's written on it either. */
 .markdown-source-view.mod-cm6 .cm-contentContainer,
 .markdown-preview-view .markdown-preview-sizer {
-  --cairn-rule-pitch: calc(1em * var(--cairn-line-height));
-  --cairn-rule-bleed: 18px;
+  --cairn-rule-pitch: calc(1em * var(--line-height-normal));
   --cairn-rule-title-line: calc(var(--h1-size) * var(--h1-line-height));
   --cairn-rule-offset: calc(var(--cairn-rule-title-line) - var(--cairn-rule-pitch));
 
@@ -155,9 +154,15 @@ body {
 }
 
 /* In reading view the sizer wraps both the title and the body, so phase the
-   body rules to the title line box. */
+   body rules to the title line box. When readable line length is on, Obsidian
+   overrides margin-left/right back to auto; widen max-width by twice the bleed
+   so the inner text column still matches Live Preview's exact measure. */
 .markdown-preview-view .markdown-preview-sizer {
   background-position: 0 var(--cairn-rule-offset);
+}
+
+.markdown-preview-view.is-readable-line-width .markdown-preview-sizer {
+  max-width: calc(var(--file-line-width) + var(--cairn-rule-bleed) * 2);
 }
 
 /* Pull the line-number and fold gutters out into the left margin so
@@ -179,7 +184,6 @@ body {
   --cairn-title-line-height: var(--inline-title-line-height, var(--h1-line-height, 1.2));
   --cairn-title-pitch: calc(1em * var(--cairn-title-line-height));
   --cairn-title-rule-width: 2px;
-  --cairn-rule-bleed: 18px;
 
   line-height: var(--cairn-title-line-height);
   background-image: linear-gradient(
@@ -511,9 +515,18 @@ body {
    editor lines. The card is built from them: sides down every line, top and
    dog-ear on the first, bottom on the last.
    The shadow is offset exactly half its blur downward (2px 3px 6px) so it
-   bleeds nothing above the line and the joins between lines stay invisible. */
+   bleeds nothing above the line and the joins between lines stay invisible.
+   Keep padding-inline-start at 0 on the line itself: Obsidian's CodeMirror
+   hanging-indent extension clears only inline paddingInlineStart before
+   measuring the "> " prefix, so a CSS padding-inline-start would be added into
+   the measured indent and shift wrapped lines 2+ right relative to line 1.
+   Putting the left inset on the leading quote marker lets Obsidian measure the
+   same offset for line 1 and every wrapped continuation line. */
 .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-quote:not(.HyperMD-callout) {
-  padding: 8px var(--cairn-quote-fold-size) 0;
+  padding-top: 8px;
+  padding-bottom: 0;
+  padding-inline-start: 0;
+  padding-inline-end: var(--cairn-quote-fold-size);
   border: 1px solid var(--cairn-quote-edge);
   border-bottom: none;
   border-radius: var(--radius-s) var(--radius-s) 0 0;
@@ -521,6 +534,20 @@ body {
   -webkit-mask-image: var(--cairn-quote-dogear);
   mask-image: var(--cairn-quote-dogear);
   filter: var(--cairn-quote-lift);
+}
+
+.markdown-source-view.mod-cm6.is-live-preview
+  .cm-line.HyperMD-quote:not(.HyperMD-callout)
+  > .cm-blockquote-border:first-of-type,
+.markdown-source-view.mod-cm6.is-live-preview
+  .cm-line.HyperMD-quote:not(.HyperMD-callout)
+  > .cm-formatting-quote:first-of-type {
+  padding-inline-start: 6px;
+}
+
+.markdown-source-view.mod-cm6.is-live-preview
+  .cm-line.HyperMD-quote.HyperMD-quote-lazy:not(.HyperMD-callout) {
+  padding-inline-start: var(--cairn-quote-fold-size);
 }
 
 .markdown-source-view.mod-cm6.is-live-preview
